@@ -1,0 +1,49 @@
+{
+  "version": "1.1.0",
+  "note": "Words that must appear in the complaint before a draft is allowed under a regulation. Written from domain knowledge, not from the build or holdout data. If the chosen regulation has no cue in the text, the case goes to a specialist.",
+  "Reg E": [
+    "debit",
+    "checking",
+    "savings",
+    "atm",
+    "ach",
+    "wire",
+    "zelle",
+    "paypal",
+    "venmo",
+    "cash app",
+    "cashapp",
+    "money transfer",
+    "transfer",
+    "deposit",
+    "overdraft",
+    "withdraw",
+    "bank account",
+    "routing number",
+    "direct deposit",
+    "remittance"
+  ],
+  "Reg Z": [
+    "credit card",
+    "card issuer",
+    "apr",
+    "interest",
+    "statement",
+    "minimum payment",
+    "billing",
+    "credit limit",
+    "chargeback",
+    "charge back",
+    "visa",
+    "mastercard",
+    "amex",
+    "american express",
+    "discover card",
+    "credit line"
+  ],
+  "regulation_by_product": {
+    "Credit card": "Reg Z",
+    "Checking or savings account": "Reg E",
+    "Money transfer, virtual currency, or money service": "Reg E"
+  }
+}

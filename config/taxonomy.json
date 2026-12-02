@@ -1,0 +1,58 @@
+{
+  "source": "build_70.csv",
+  "products": [
+    "Checking or savings account",
+    "Credit card",
+    "Money transfer, virtual currency, or money service"
+  ],
+  "issues": [
+    "Closing an account",
+    "Closing your account",
+    "Credit monitoring or identity theft protection services",
+    "Fees or interest",
+    "Fraud or scam",
+    "Getting a credit card",
+    "Incorrect information on your report",
+    "Managing an account",
+    "Managing, opening, or closing your mobile wallet account",
+    "Money was not available when promised",
+    "Opening an account",
+    "Other features, terms, or problems",
+    "Other transaction problem",
+    "Problem caused by your funds being low",
+    "Problem with a lender or other company charging your account",
+    "Problem with a purchase shown on your statement",
+    "Problem with customer service",
+    "Struggling to pay your bill",
+    "Trouble accessing funds in your mobile or digital wallet",
+    "Unauthorized transactions or other transaction problem"
+  ],
+  "issues_by_product": {
+    "Checking or savings account": [
+      "Closing an account",
+      "Managing an account",
+      "Opening an account",
+      "Problem caused by your funds being low",
+      "Problem with a lender or other company charging your account"
+    ],
+    "Credit card": [
+      "Closing your account",
+      "Credit monitoring or identity theft protection services",
+      "Fees or interest",
+      "Getting a credit card",
+      "Incorrect information on your report",
+      "Other features, terms, or problems",
+      "Problem with a purchase shown on your statement",
+      "Struggling to pay your bill"
+    ],
+    "Money transfer, virtual currency, or money service": [
+      "Fraud or scam",
+      "Managing, opening, or closing your mobile wallet account",
+      "Money was not available when promised",
+      "Other transaction problem",
+      "Problem with customer service",
+      "Trouble accessing funds in your mobile or digital wallet",
+      "Unauthorized transactions or other transaction problem"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "note": "Development checks, already seen with keyword search. NOT the 10 held-back rule questions for the evaluation. Pass = at least one expected paragraph in the top 3.",
+  "top": 3,
+  "checks": [
+    {
+      "question": "How long does the bank have to investigate an account error?",
+      "product": "Checking or savings account",
+      "expected": ["1005.11(c)(1)", "1005.11(c)(2)"]
+    },
+    {
+      "question": "How long does the card issuer have to resolve a billing error?",
+      "product": "Credit card",
+      "expected": ["1026.13(c)(2)"]
+    }
+  ]
+}

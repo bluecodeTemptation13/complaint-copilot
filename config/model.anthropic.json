@@ -1,0 +1,9 @@
+{
+  "version": "1.0.0",
+  "note": "Substitute for the Foundry deployment, which was blocked by quota. Change the provider here, not in the agents.",
+  "provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "max_tokens": 1500,
+  "temperature": 0,
+  "prompt_versions": {"triage": "triage_v1", "resolution": "resolution_v1"}
+}

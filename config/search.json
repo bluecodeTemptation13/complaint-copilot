@@ -1,0 +1,10 @@
+{
+  "version": "1.1.0",
+  "note": "Set before the first vector run. Mode and index variant chosen on the 2 development checks; see design note.",
+  "embedding_model": "nomic-embed-text",
+  "document_prefix": "search_document: ",
+  "query_prefix": "search_query: ",
+  "rrf_k": 60,
+  "ollama_url": "http://localhost:11434",
+  "mode": "vector"
+}

@@ -1,0 +1,749 @@
+{
+ "1005.11(a)": {
+  "hash": "1b398172b979ea06",
+  "questions": [
+   "What does the term 'error' mean in this regulation?",
+   "Can you give an example of what would be considered an error according to this definition?",
+   "How does this definition of error affect consumers' rights under the regulation?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1005.11(a)(1)": {
+  "hash": "5929270b84d5f5a7",
+  "questions": [
+   "What does the term 'error' include in this regulation?",
+   "Can you explain which types of transfers or inquiries are considered errors according to this paragraph?",
+   "Are there specific examples of what is considered an error in this regulation?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1005.11(a)(1)(i)": {
+  "hash": "8162e3a07d7338cb",
+  "questions": [
+   "What does this regulation consider as an unauthorized electronic fund transfer?",
+   "Is a transfer made without the customer's permission considered an error under this regulation?",
+   "Does this regulation cover transfers that were not authorized by the account holder?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1005.11(a)(1)(ii)": {
+  "hash": "4d00a86245775559",
+  "questions": [
+   "What kind of mistake is this regulation referring to?",
+   "Does this include transfers made to or from the consumer's account?",
+   "Are there specific types of transfers or inquiries that this rule applies to?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1005.11(a)(1)(iii)": {
+  "hash": "b0a2a065d1f59a1d",
+  "questions": [
+   "What kind of mistake is this regulation referring to?",
+   "Which specific type of transfer is this rule talking about?",
+   "Is this about a one-time transfer or a recurring transfer?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1005.11(a)(1)(iv)": {
+  "hash": "662338f8690b580d",
+  "questions": [
+   "What kind of mistake is this paragraph talking about?",
+   "Does this include errors made by the bank in calculating my transactions?",
+   "Are mistakes in the bank's records considered under this rule?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1005.11(a)(1)(v)": {
+  "hash": "7ca54329e64e04e3",
+  "questions": [
+   "Is receiving the wrong amount of money considered an error according to this regulation?",
+   "Does this regulation cover situations where the wrong amount of money is dispensed from an electronic terminal?",
+   "Are there specific types of transfers or inquiries that this regulation covers regarding incorrect amounts?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1005.11(a)(1)(vi)": {
+  "hash": "502f1d18bff80c09",
+  "questions": [
+   "What kind of electronic fund transfer is not considered properly identified according to the regulation?",
+   "Which sections of the regulation specify how electronic fund transfers should be identified?",
+   "What happens if an electronic fund transfer is not identified as required by the regulation?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1005.11(a)(1)(vii)": {
+  "hash": "42e81319e2061c88",
+  "questions": [
+   "What kind of request is this regulation referring to when it comes to determining if an error exists in an electronic fund transfer?",
+   "Which sections of the regulation are related to the documentation or information a consumer can request about an electronic fund transfer?",
+   "Can a consumer ask for more details about an electronic fund transfer, and would that be considered an error request under this regulation?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1005.11(a)(2)": {
+  "hash": "458251bcc76dacd2",
+  "questions": [
+   "What kinds of issues are not considered errors under this regulation?",
+   "Can you give examples of inquiries that are not classified as errors?",
+   "How does this definition affect how errors are handled by banks?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1005.11(a)(2)(i)": {
+  "hash": "41fd75edbfe33915",
+  "questions": [
+   "Is checking my account balance considered an error inquiry under this regulation?",
+   "Does asking about my account balance fall under the types of inquiries not covered by this rule?",
+   "What kind of inquiries are not included in the definition of an error under this regulation?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1005.11(a)(2)(ii)": {
+  "hash": "ca49053e68a5e41b",
+  "questions": [
+   "Does this regulation exclude requests for tax information from being considered errors?",
+   "Are inquiries made for tax or recordkeeping reasons covered under this error definition?",
+   "What types of inquiries are specifically not included in the definition of an error according to this regulation?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1005.11(a)(2)(iii)": {
+  "hash": "f38138d667df74bb",
+  "questions": [
+   "Does this regulation cover requests for extra copies of documents?",
+   "Are there specific types of requests that this regulation doesn't address?",
+   "What kind of request is mentioned in this paragraph?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1005.11(b)": {
+  "hash": "53b246d0833bcd34",
+  "questions": [
+   "What should a bank do if a customer finds an error on their account statement?",
+   "How long does a bank have to notify a customer about an error on their account?",
+   "What information should a bank provide when they notify a customer about an error?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1005.11(b)(1)": {
+  "hash": "05141f82c10262ad",
+  "questions": [
+   "How soon after receiving the notice must the bank respond?",
+   "What must the bank include in its response to the consumer?",
+   "Can the bank accept both oral and written notices of error?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1005.11(b)(1)(i)": {
+  "hash": "9cdda225ce9bd764",
+  "questions": [
+   "How long does the consumer have to notify the institution about the error after receiving the statement or documentation?",
+   "What should the notice of error include according to the regulation?",
+   "When must the consumer send the notice of error to the institution?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1005.11(b)(1)(ii)": {
+  "hash": "4a683c2f885cb5f4",
+  "questions": [
+   "What information does the institution need to include when they notify the consumer about an error?",
+   "How does the institution use the consumer's name and account number in this process?",
+   "What details must be included in the notice of error according to the regulation?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1005.11(b)(1)(iii)": {
+  "hash": "5546100323b9b6cd",
+  "questions": [
+   "What specific details should a consumer include when they believe there's an error in their account?",
+   "Is there any information the consumer doesn't need to provide when disputing an error?",
+   "Can you give an example of when a consumer wouldn't need to provide certain details about the error?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1005.11(b)(2)": {
+  "hash": "7894b20f052e8c70",
+  "questions": [
+   "How much time does the consumer have to provide written confirmation after giving an oral notice of an error?",
+   "What must a financial institution inform the consumer about if it requires written confirmation of an error?",
+   "Where should the consumer send the written confirmation if the institution requires it?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1005.11(b)(3)": {
+  "hash": "2f8946a8c7688bd1",
+  "questions": [
+   "How long do you have to send your notice of error after the bank provides the requested documentation or clarification?",
+   "What happens if I send my notice of error after 60 days from when the bank gave me the requested information?",
+   "Do I still have to follow the 60-day timeline if I requested documentation or clarification from the bank?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1005.11(c)": {
+  "hash": "e22fa1c49d0c7307",
+  "questions": [
+   "How long does the bank have to investigate a complaint after receiving it?",
+   "What are the limits on how long a bank can take to look into a complaint?",
+   "Can a bank extend the time to investigate a complaint beyond a certain period?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1005.11(c)(1)": {
+  "hash": "d731eda5cd1745cb",
+  "questions": [
+   "How long does a financial institution have to investigate a reported error after receiving the notice?",
+   "What is the maximum time frame for a financial institution to report the results of its investigation to the consumer?",
+   "Within how many business days must a financial institution correct an error once it has been determined?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1005.11(c)(2)": {
+  "hash": "9683f7f84f120043",
+  "questions": [
+   "How long can a bank take to investigate an error after the initial 10 business days?",
+   "What must a bank do to extend its investigation time beyond the initial 10 business days?",
+   "Is there a maximum time limit for a bank to investigate a customer's error?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1005.11(c)(2)(i)": {
+  "hash": "335978b8d9b7bf7f",
+  "questions": [
+   "How long does the bank have to credit the account after receiving the error notice?",
+   "What is the maximum amount the bank can withhold if it believes an unauthorized transfer occurred?",
+   "Under what conditions is the bank not required to provisionally credit the consumer's account?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1005.11(c)(2)(i)(A)": {
+  "hash": "d6ab1e20e912e8c6",
+  "questions": [
+   "How long does the bank have to wait for written confirmation after giving oral notice of an error?",
+   "What happens if the bank doesn't get written confirmation within 10 business days?",
+   "What action must the bank take if they don't receive written confirmation within the specified time frame?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1005.11(c)(2)(i)(B)": {
+  "hash": "b311491e973f0eaa",
+  "questions": [
+   "Does the account have any special rules related to credit or securities?",
+   "Is there a specific federal agency involved in this account's regulations?",
+   "What kind of account is this, and is it subject to any special rules?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1005.11(c)(2)(ii)": {
+  "hash": "dcd3f992b9f70768",
+  "questions": [
+   "How long does the bank have to inform the consumer about the provisional crediting?",
+   "What can the consumer do with the funds during the investigation period?",
+   "Does the bank deduct interest or limit the use of funds during the investigation?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1005.11(c)(2)(iii)": {
+  "hash": "595b4924fc7f6777",
+  "questions": [
+   "How long does the bank have to correct the error once they've identified it?",
+   "What must the bank do immediately after confirming an error?",
+   "Is there a specific time frame for the bank to fix the mistake after they find it?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1005.11(c)(2)(iv)": {
+  "hash": "ef420381cf62b6a4",
+  "questions": [
+   "How long does the bank have to inform me about the results of their investigation?",
+   "What happens if the bank decides the provisional credit is final after their investigation?",
+   "Can the bank take more than three business days to notify me about the investigation results?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1005.11(c)(3)": {
+  "hash": "658f2b83d42967a6",
+  "questions": [
+   "How are the time periods for the investigation extended?",
+   "Can you explain when the extended time periods apply?",
+   "What are the specific extensions mentioned in the regulation?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1005.11(c)(3)(i)": {
+  "hash": "71e8a3f7f27a2aa3",
+  "questions": [
+   "How much longer does the bank have to investigate the error if it involves an electronic fund transfer within 30 days of the first deposit?",
+   "Under what condition does the investigation time for a notice of error increase to 20 business days instead of 10?",
+   "Can you explain when the time limit for investigating an error is extended to 20 business days?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1005.11(c)(3)(ii)": {
+  "hash": "a54720ed6ae48c29",
+  "questions": [
+   "How much longer does the bank have to investigate the error involving an electronic fund transfer compared to other types of errors?",
+   "What is the new time limit for the bank to complete the investigation when an error involves an electronic fund transfer?",
+   "Does the time limit for investigating errors related to electronic fund transfers change from the usual 45 days?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1005.11(c)(3)(ii)(A)": {
+  "hash": "4e44e234189d4770",
+  "questions": [
+   "Was the complaint or issue related to a state matter or was it a federal issue?",
+   "Did the issue start or originate within the state?",
+   "Was the problem initiated by a state agency or by a federal body?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1005.11(c)(3)(ii)(B)": {
+  "hash": "fe8b1d873c71a1cb",
+  "questions": [
+   "Does the issue with the transaction relate to a purchase made at the time of sale using a debit card?",
+   "Is the problem connected to a point-of-sale transaction involving a debit card?",
+   "Was the transaction made directly at the point of sale using a debit card?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1005.11(c)(3)(ii)(C)": {
+  "hash": "56af057e16266fa5",
+  "questions": [
+   "How long does the bank have to investigate the issue after the first deposit?",
+   "Does the time limit for investigation start from the first deposit or some other date?",
+   "What is the new time frame for the bank to complete its investigation?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1005.11(c)(4)": {
+  "hash": "5c110af1a7101f19",
+  "questions": [
+   "Does the bank only need to check their own records to look into a complaint?",
+   "What types of transfers are not covered by this rule?",
+   "How long does the bank have to investigate the complaint?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1005.11(c)(4)(i)": {
+  "hash": "ad9c0d2c52a78f2b",
+  "questions": [
+   "Does the complaint involve a transfer to or from someone other than the account holder?",
+   "Is the issue related to a transaction with an external party?",
+   "Could the problem be with a payment or receipt from another individual or company?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1005.11(c)(4)(ii)": {
+  "hash": "bff449a11e3fd693",
+  "questions": [
+   "Does the bank have a written agreement with the third party for this type of transaction?",
+   "Is there any formal arrangement between the bank and the third party regarding these electronic fund transfers?",
+   "Can the bank prove they have a contract with the third party for this specific type of transfer?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1005.11(d)": {
+  "hash": "35cf460bfd7115a5",
+  "questions": [
+   "What should a bank do if it finds no error or a different error than the one reported by the consumer?",
+   "After determining there's no error or a different error, what specific procedures must the bank follow?",
+   "If a bank decides there's no error or a different error, are there any additional steps they need to take besides those mentioned in paragraph (c)?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1005.11(d)(1)": {
+  "hash": "023ca47446420fd0",
+  "questions": [
+   "What must the bank include in its written explanation when it determines there's no error?",
+   "Does the consumer have the right to see the documents the bank used to make its decision?",
+   "How should the bank respond if a consumer requests copies of the documents used in the decision?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1005.11(d)(2)": {
+  "hash": "e25b0df86013626f",
+  "questions": [
+   "What action must a financial institution take after it debits a provisionally credited amount?",
+   "How should a financial institution handle the provisional credit according to the regulation?",
+   "What is required of a financial institution when it decides to remove a provisionally credited amount?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1005.11(d)(2)(i)": {
+  "hash": "3e9584326e30e0c8",
+  "questions": [
+   "When will the bank inform me if they decide there's no error?",
+   "What details will the bank provide if they take money from my account?",
+   "How soon will I be told if the provisional credit is changed to a debit?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1005.11(d)(2)(ii)": {
+  "hash": "c4e019c872da6295",
+  "questions": [
+   "How long does the bank have to notify the consumer about honoring checks or transfers after the provisional credit is debited?",
+   "What types of transactions is the bank required to honor during the five-day period after the notification?",
+   "Under what conditions will the bank honor these transactions according to the notice?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1005.11(e)": {
+  "hash": "abd09f323b3c1626",
+  "questions": [
+   "What happens if a consumer reclaims an error that the bank has already resolved?",
+   "Does a bank have to address an error a consumer reasserts after the initial resolution?",
+   "Under what circumstances must a bank handle a repeated error claim by a consumer?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1026.13(a)": {
+  "hash": "5a5faf41ae3023ec",
+  "questions": [
+   "What does the term 'billing error' specifically refer to in this regulation?",
+   "Can you explain what a billing error is according to this section?",
+   "How is the term 'billing error' defined in this regulation?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1026.13(a)(1)": {
+  "hash": "ed5d4f093f1db555",
+  "questions": [
+   "What does this regulation consider a billing error in the context of a periodic statement?",
+   "Who is considered to have authority to use a consumer's credit card or open-end credit plan?",
+   "Can a reflection on a periodic statement be a billing error according to this regulation?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1026.13(a)(2)": {
+  "hash": "a80cba051c103061",
+  "questions": [
+   "What happens if a billing error is not identified properly on a periodic statement?",
+   "According to the regulation, which sections specify how an extension of credit should be identified on a statement?",
+   "Can you explain what a reflection on a periodic statement means in this context?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1026.13(a)(3)": {
+  "hash": "c113e841804c0982",
+  "questions": [
+   "What kind of billing error involves charges for goods or services that the consumer or their representative did not accept or receive as agreed?",
+   "Can you give an example of a billing error that would be covered under this definition?",
+   "What does this definition mean for a consumer who was charged for items they did not receive or accept?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1026.13(a)(4)": {
+  "hash": "3a17b719b8c5f335",
+  "questions": [
+   "What does a billing error include according to this regulation?",
+   "Can you give an example of a billing error mentioned here?",
+   "How is a failure to credit a payment properly described in this context?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1026.13(a)(5)": {
+  "hash": "44d5c792abde2d35",
+  "questions": [
+   "What kind of mistake on a bill would be considered a 'computational or similar error of an accounting nature'?",
+   "Can you give an example of a billing error that would be covered under this definition?",
+   "How would a computational error typically appear on a periodic statement?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1026.13(a)(6)": {
+  "hash": "d9a6d3533df6d52a",
+  "questions": [
+   "What kind of information can a consumer ask for when they need more details about a charge on their statement?",
+   "Can a consumer request proof or documentation for a charge on their credit card statement?",
+   "What does the regulation say about requests for additional information regarding charges on a periodic statement?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1026.13(a)(7)": {
+  "hash": "23fde5c528bcbd44",
+  "questions": [
+   "What happens if a creditor doesn't send a statement to a consumer's last known address even though they received the address update 20 days before the billing cycle?",
+   "Is a creditor required to send a periodic statement if they have been given a consumer's new address 20 days before the billing cycle?",
+   "How much time before the end of the billing cycle must a creditor receive a consumer's new address to be required to send a statement to that address?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1026.13(b)": {
+  "hash": "3670ef7d86aec30e",
+  "questions": [
+   "What does a billing error notice include according to this regulation?",
+   "Who sends a billing error notice to the bank?",
+   "What is the purpose of a billing error notice in this context?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1026.13(b)(1)": {
+  "hash": "93eb81e22ae48972",
+  "questions": [
+   "How long does the creditor have to receive the billing error notice to process it correctly?",
+   "Where should the billing error notice be sent to ensure it is processed properly?",
+   "What is the deadline for sending a billing error notice to the creditor?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1026.13(b)(2)": {
+  "hash": "896f5bc562809e94",
+  "questions": [
+   "What information must the creditor include in the billing error notice to help identify the consumer?",
+   "Can you give an example of the specific details a creditor needs to provide in the notice?",
+   "How does providing the consumer's name and account number help in addressing billing errors?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1026.13(b)(3)": {
+  "hash": "eb636985730d475f",
+  "questions": [
+   "What specific details did the consumer provide about the billing error?",
+   "Why does the consumer think there is a billing error?",
+   "Can you specify the type, date, and amount of the error according to the consumer's belief?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1026.13(c)": {
+  "hash": "7c20b5530f0bda3a",
+  "questions": [
+   "How long does the bank have to resolve a complaint according to this regulation?",
+   "What are the general steps involved in resolving a consumer complaint?",
+   "Is there a specific timeline mentioned for resolving disputes under this regulation?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1026.13(c)(1)": {
+  "hash": "558b1c4e844c8259",
+  "questions": [
+   "How long does the creditor have to send the consumer a written acknowledgment after receiving a billing error notice?",
+   "What happens if the creditor has already resolved the issue within the 30-day period?",
+   "Is there an exception to the 30-day rule for resolving billing errors?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1026.13(c)(2)": {
+  "hash": "3b61fb24cbc24520",
+  "questions": [
+   "How long does the creditor have to respond to a billing error notice after receiving it?",
+   "What are the specific procedures the creditor must follow when dealing with a billing error?",
+   "Is there a maximum time limit for resolving a billing error, and if so, what is it?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1026.13(d)": {
+  "hash": "1af6a53d68955df7",
+  "questions": [
+   "What happens if a billing error isn't resolved by the bank yet?",
+   "Are there any rules that still apply while a billing error is being resolved?",
+   "What should a consumer expect during the time a billing error is under review?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1026.13(d)(1)": {
+  "hash": "5e98c584bc09af0e",
+  "questions": [
+   "What can a consumer do if they believe a portion of their payment is related to a disputed amount?",
+   "Can a creditor still try to collect a disputed amount from a consumer?",
+   "Under what circumstances can a card issuer not deduct a disputed amount from a cardholder's account?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1026.13(d)(2)": {
+  "hash": "31ab18aeef6ce28a",
+  "questions": [
+   "Can a creditor report a consumer's account as delinquent if the consumer disputes the charges?",
+   "Is it legal for a creditor to threaten to report a consumer's credit standing if they don't pay a disputed amount?",
+   "What can a consumer do if a creditor tries to report them for not paying a disputed amount?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1026.13(d)(3)": {
+  "hash": "78bcde6c00e086e5",
+  "questions": [
+   "What can a creditor not do if a consumer exercises their rights under this section in good faith?",
+   "What penalty can a creditor face if they fail to comply with the requirements of this section?",
+   "Can a creditor close an account just because a consumer has used their rights under this section?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1026.13(d)(4)": {
+  "hash": "e941e2a2e66a7e7d",
+  "questions": [
+   "Can a creditor still collect on parts of a bill that a consumer hasn't disputed yet?",
+   "If a consumer disputes a charge, can the creditor still reduce the credit limit on the account?",
+   "How should a creditor inform the consumer about disputed amounts on their statement?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1026.13(e)": {
+  "hash": "34164792996411a6",
+  "questions": [
+   "How long does the bank have to respond after confirming a billing error?",
+   "What must the bank do if it finds a billing error as the customer claimed?",
+   "Are there specific time limits the bank must follow when addressing a billing error?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1026.13(e)(1)": {
+  "hash": "3c6f8ac01fba3bf9",
+  "questions": [
+   "What must the bank do if they find a billing error according to this regulation?",
+   "How should the bank handle a disputed amount if it's found to be correct?",
+   "What charges, if any, should be credited to the consumer's account if a billing error is found?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1026.13(e)(2)": {
+  "hash": "10d156539caca295",
+  "questions": [
+   "What should the bank do if they find a billing error according to the regulation?",
+   "How should the bank notify the consumer about the correction of a billing error?",
+   "What is the required method of communication for informing the consumer about the correction of a billing error?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1026.13(f)": {
+  "hash": "15698a9451fc2467",
+  "questions": [
+   "How long does the creditor have to inform the customer if no billing error is found or if a different error occurred?",
+   "What should the creditor do if they find no billing error or a different error than the one reported?",
+   "Are there specific time limits the creditor must follow when notifying the customer about billing errors?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1026.13(f)(1)": {
+  "hash": "bc7126d9591c0394",
+  "questions": [
+   "What information must the bank provide to the customer if they believe the error is incorrect?",
+   "How should the bank communicate its reasons for disagreeing with the customer's billing error?",
+   "What must the bank include in its explanation to the customer?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1026.13(f)(2)": {
+  "hash": "6185b941ef19a20c",
+  "questions": [
+   "What evidence can the consumer ask for if they think there's a billing error?",
+   "Can the consumer request to see proof of their debt with the bank?",
+   "What happens if a consumer asks for documentation related to their bill?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1026.13(f)(3)": {
+  "hash": "3de2c0fa68e0f89d",
+  "questions": [
+   "What should the bank do if a different billing error is found after an investigation?",
+   "How should the bank handle the consumer's account if a billing error is discovered?",
+   "What actions must the bank take if there is a new billing error found?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1026.13(g)": {
+  "hash": "e66ecc683bd930bf",
+  "questions": [
+   "What must a creditor do after they've followed all the requirements in this section and decide the consumer owes money?",
+   "If a creditor finds the consumer owes money, what rights does the creditor have according to this regulation?",
+   "What happens after a creditor decides the consumer owes the disputed amount and related charges?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1026.13(g)(1)": {
+  "hash": "3e68c4d90b158b26",
+  "questions": [
+   "How soon must the creditor inform the consumer about when payment is due after a dispute?",
+   "What specific details must the creditor include in the written notification about the disputed amount?",
+   "Is the creditor required to inform the consumer about any finance or other charges related to the disputed amount in the notification?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1026.13(g)(2)": {
+  "hash": "fdf00b676d5828a3",
+  "questions": [
+   "How long does the creditor have to allow the consumer to pay the amount due without extra charges after the resolution?",
+   "What specific sections of the regulation determine the time frame for paying the amount due without additional charges?",
+   "Can the creditor charge extra fees if the consumer pays within the disclosed time period after the resolution?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1026.13(g)(3)": {
+  "hash": "8fd52db54a65ff54",
+  "questions": [
+   "How long does the consumer have to pay the amount due before it can be reported as delinquent?",
+   "What happens if the creditor allows a time period for payment as disclosed in the disclosures?",
+   "Can a creditor report an account as delinquent if the consumer pays within 10 days of the due date?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1026.13(g)(4)": {
+  "hash": "bc99abc51e807235",
+  "questions": [
+   "What must a creditor do if a consumer disputes a billing error and the payment is not made within the allowed time frame?",
+   "Can a creditor report an account as delinquent if there's a disputed billing error?",
+   "Under what conditions can a creditor report an account as delinquent when there's a billing error dispute?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1026.13(g)(4)(i)": {
+  "hash": "aaf812cc7e410f45",
+  "questions": [
+   "What must a creditor do if a consumer disputes the amount or account?",
+   "name the specific action the creditor must take",
+   "Is it acceptable for a creditor to report an account as delinquent if there's a dispute from the consumer's side according to this rule?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1026.13(g)(4)(ii)": {
+  "hash": "2e734b6bec160dfd",
+  "questions": [
+   "Who should the creditor inform about the report they made at the same time?",
+   "What information does the creditor need to provide to the consumer?",
+   "How should the creditor communicate this information to the consumer?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1026.13(g)(4)(iii)": {
+  "hash": "df7698543bfc6a98",
+  "questions": [
+   "What must a creditor do after resolving a reported delinquency issue with a consumer?",
+   "To whom should a creditor notify about the resolution of a reported delinquency?",
+   "How soon should a creditor report the resolution of a delinquency issue to credit reporting agencies?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1026.13(h)": {
+  "hash": "0e2771fc3c447285",
+  "questions": [
+   "What happens if a consumer reclaims a billing error that the creditor has already addressed?",
+   "Does the creditor have to handle the same billing error again if the consumer brings it up again?",
+   "Are there any further actions the creditor needs to take if a consumer reasserts a previously resolved billing error?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1026.13(i)": {
+  "hash": "cf2bd7a453e528c0",
+  "questions": [
+   "What rules does the creditor follow when dealing with errors according to Regulation E?",
+   "Which sections of Regulation E are relevant for error resolution in this case?",
+   "Does the creditor need to follow the rules in sections (a), (b), (c), (e), (f), and (h) of this section for error resolution?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1026.13(i)(1)": {
+  "hash": "a12557ab7f9a24f5",
+  "questions": [
+   "Does this rule apply to prepaid accounts?",
+   "What happens when a consumer's account is overdrawn?",
+   "Can a financial institution extend credit to maintain a minimum balance?"
+  ],
+  "model": "qwen2.5:7b"
+ },
+ "1026.13(i)(2)": {
+  "hash": "4b30562f984ddc46",
+  "questions": [
+   "Does using a hybrid prepaid-credit card to access both the prepaid balance and a credit line count as an extension of credit under the Electronic Fund Transfer Act and Regulation E?",
+   "How is an extension of credit determined when using a hybrid prepaid-credit card for a transaction that involves both a prepaid account and a credit feature?",
+   "Can a transaction that uses a hybrid prepaid-credit card be considered both an electronic fund transfer and an extension of credit under the regulations?"
+  ],
+  "model": "qwen2.5:7b"
+ }
+}

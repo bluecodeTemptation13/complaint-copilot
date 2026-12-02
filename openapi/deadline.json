@@ -1,0 +1,74 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Complaint deadline tool",
+    "version": "1.0.0",
+    "description": "Plain function exposed over HTTP. Counts business days (Reg E) or calendar days (Reg Z) from the notice date, skips weekends and federal holidays, and returns every date it counted so the result can be checked by hand. No model is involved."
+  },
+  "paths": {
+    "/deadline": {
+      "post": {
+        "operationId": "calculateDeadlines",
+        "summary": "Calculate the response deadlines for a rule paragraph",
+        "requestBody": {
+          "required": true,
+          "content": {"application/json": {"schema": {"$ref": "#/components/schemas/DeadlineRequest"}}}
+        },
+        "responses": {
+          "200": {"description": "Deadlines with the working shown",
+                  "content": {"application/json": {"schema": {"$ref": "#/components/schemas/DeadlineResult"}}}},
+          "400": {"description": "Bad input, unknown rule, or date outside the holiday table",
+                  "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}}
+        }
+      }
+    },
+    "/health": {
+      "get": {"operationId": "health", "summary": "Liveness check",
+              "responses": {"200": {"description": "ok"}}}
+    }
+  },
+  "components": {
+    "schemas": {
+      "DeadlineRequest": {
+        "type": "object",
+        "required": ["rule_id", "notice_date"],
+        "properties": {
+          "rule_id": {"type": "string", "example": "1005.11(c)(1)",
+                      "description": "Paragraph ID from the knowledge base (Reg E 1005.11 or Reg Z 1026.13)."},
+          "notice_date": {"type": "string", "format": "date", "example": "2026-03-02"},
+          "new_account": {"type": "boolean", "default": false,
+                          "description": "Reg E: account opened less than 30 days before the notice."},
+          "pos_debit": {"type": "boolean", "default": false},
+          "outside_state": {"type": "boolean", "default": false},
+          "second_cycle_end": {"type": "string", "format": "date", "nullable": true,
+                               "description": "Reg Z: end of the second billing cycle, if known."}
+        }
+      },
+      "DeadlineResult": {
+        "type": "object",
+        "description": "Same structure as src/core/deadline.calculate_deadlines.",
+        "properties": {
+          "rule_id": {"type": "string"},
+          "rule_table_version": {"type": "string"},
+          "start_date": {"type": "string", "format": "date"},
+          "headline": {"$ref": "#/components/schemas/Milestone"},
+          "milestones": {"type": "array", "items": {"$ref": "#/components/schemas/Milestone"}},
+          "notes": {"type": "array", "items": {"type": "string"}}
+        }
+      },
+      "Milestone": {
+        "type": "object",
+        "properties": {
+          "name": {"type": "string"}, "citation": {"type": "string"}, "applies": {"type": "string"},
+          "due_date": {"type": "string", "format": "date"},
+          "unit": {"type": "string", "enum": ["business_days", "calendar_days"]},
+          "days": {"type": "integer"},
+          "days_counted": {"type": "array", "items": {"type": "string", "format": "date"}},
+          "weekend_days_skipped": {"type": "integer"},
+          "holidays_skipped": {"type": "array", "items": {"type": "string", "format": "date"}}
+        }
+      },
+      "Error": {"type": "object", "properties": {"error": {"type": "string"}}}
+    }
+  }
+}

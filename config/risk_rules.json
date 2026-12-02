@@ -1,0 +1,14 @@
+{
+  "version": "1.0.0",
+  "note": "The model only reports which signals the complaint contains. These rules, not the model, set the risk level.",
+  "high_if_any": [
+    "legal_threat",
+    "regulator_mentioned",
+    "fraud_or_identity_theft",
+    "unauthorized_transaction",
+    "funds_frozen_or_account_closed",
+    "repeated_contact_unresolved"
+  ],
+  "high_if_amount_usd_at_least": 5000,
+  "otherwise": "Normal"
+}

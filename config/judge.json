@@ -1,0 +1,6 @@
+{
+  "note": "Judge for the Azure AI Evaluation SDK. Ollama serves an OpenAI-compatible endpoint, so the SDK can use the local model. The judge is the same local model that wrote the answers, so scores are lenient; say so wherever they are quoted. With an Azure OpenAI deployment, use a stronger judge.",
+  "model": "qwen2.5:7b",
+  "base_url": "http://localhost:11434/v1",
+  "api_key": "ollama"
+}

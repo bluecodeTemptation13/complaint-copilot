@@ -1,0 +1,9 @@
+{
+  "version": "1.0.0",
+  "note": "Mapping follows the assignment. Keys match the start of the CFPB Product value. Not every money transfer is necessarily covered by Reg E.",
+  "products": {
+    "Credit card": {"regulation": "Reg Z", "section": "1026.13"},
+    "Checking or savings account": {"regulation": "Reg E", "section": "1005.11"},
+    "Money transfer": {"regulation": "Reg E", "section": "1005.11"}
+  }
+}

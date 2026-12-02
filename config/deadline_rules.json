@@ -1,0 +1,13 @@
+{
+  "version": "1.0.0",
+  "reg_e": {
+    "citation_prefix": "1005.11(c)",
+    "investigate_days": {"standard": 10, "new_account": 20},
+    "extended_days": {"standard": 45, "longer": 90}
+  },
+  "reg_z": {
+    "citation_prefix": "1026.13(c)",
+    "acknowledge_days": 30,
+    "resolve_max_days": 90
+  }
+}

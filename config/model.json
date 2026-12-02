@@ -1,0 +1,15 @@
+{
+  "version": "1.1.0",
+  "note": "Local model through Ollama, used because Foundry quota was declined and the Claude API needs paid credit. Change the provider here, not in the agents. Saved Claude settings are in model.anthropic.json.",
+  "provider": "ollama",
+  "model": "qwen2.5:7b",
+  "ollama_url": "http://localhost:11434",
+  "num_ctx": 8192,
+  "max_tokens": 1500,
+  "temperature": 0,
+  "prompt_versions": {
+    "triage": "triage_v1",
+    "resolution": "resolution_v4"
+  },
+  "reply_mode": "template"
+}

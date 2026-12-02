@@ -1,0 +1,16 @@
+{
+  "note": "10 rule questions for the evaluation. Written from reading the regulation text before any search result was looked at. Expected = a paragraph that answers the question. Do not tune search on these.",
+  "top": 3,
+  "questions": [
+    {"id": "q01", "question": "How many days does a consumer have to tell the bank about an unauthorized electronic transfer?", "product": "Checking or savings account", "expected": ["1005.11(b)(1)(i)"]},
+    {"id": "q02", "question": "Does asking for my account balance count as an error?", "product": "Checking or savings account", "expected": ["1005.11(a)(2)(i)"]},
+    {"id": "q03", "question": "How does the investigation time change if the account was opened less than 30 days ago?", "product": "Checking or savings account", "expected": ["1005.11(c)(3)(i)", "1005.11(c)(3)(ii)(C)", "1005.11(c)(3)(ii)"]},
+    {"id": "q04", "question": "When must the bank give provisional credit while it investigates?", "product": "Checking or savings account", "expected": ["1005.11(c)(2)(i)"]},
+    {"id": "q05", "question": "What must the bank tell the consumer when it finds no error?", "product": "Checking or savings account", "expected": ["1005.11(d)(1)", "1005.11(d)"]},
+    {"id": "q06", "question": "Can the bank require me to confirm an oral error notice in writing?", "product": "Checking or savings account", "expected": ["1005.11(b)(2)"]},
+    {"id": "q07", "question": "How long does the card issuer have to acknowledge a billing error notice?", "product": "Credit card", "expected": ["1026.13(c)(1)"]},
+    {"id": "q08", "question": "Can the card company report me as delinquent while I dispute a charge?", "product": "Credit card", "expected": ["1026.13(d)(2)", "1026.13(g)(4)"]},
+    {"id": "q09", "question": "Do I have to pay the disputed amount while the dispute is open?", "product": "Credit card", "expected": ["1026.13(d)(1)"]},
+    {"id": "q10", "question": "What counts as a billing error on a credit card statement?", "product": "Credit card", "expected": ["1026.13(a)", "1026.13(a)(1)"]}
+  ]
+}

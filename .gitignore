@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+data/raw/*
+!data/raw/.gitkeep
+data/processed/vectors.json
+data/copilot.db
+data/secret.key
+data/traces/
+venv/
+data/demo.db
+.vscode/

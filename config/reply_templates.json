@@ -1,0 +1,10 @@
+{
+  "version": "1.0.0",
+  "note": "Rule and deadline sentences are written by code from the deadline table, so the model cannot misstate a rule. Provisional credit is left out on purpose: it only applies if an investigation is extended, so a specialist handles it.",
+  "sentences": {
+    "determine_whether_error_occurred": "Under 12 CFR {cite}, we will investigate and tell you whether an error occurred by {date}.",
+    "extended_investigation_limit": "If we need more time, 12 CFR {cite} allows the investigation to run until {date} at the latest, and only when its conditions are met.",
+    "acknowledge_notice": "Under 12 CFR {cite}, we will acknowledge your billing error notice in writing by {date}.",
+    "resolve_dispute": "Under 12 CFR {cite}, we will resolve the dispute by {date} at the latest, and sooner if two billing cycles end first."
+  }
+}
