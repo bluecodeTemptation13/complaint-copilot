@@ -47,6 +47,9 @@ def setup(path: Path = TRACE_FILE) -> None:
     global _ready
     if _ready:
         return
+    # Read .env first, so the Application Insights connection string is visible here.
+    from src.agents.llm import load_env
+    load_env()
     provider = TracerProvider()
     provider.add_span_processor(SimpleSpanProcessor(JsonLinesExporter(path)))
     connection = os.environ.get("APPLICATIONINSIGHTS_CONNECTION_STRING")

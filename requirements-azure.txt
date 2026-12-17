@@ -1,9 +1,10 @@
 # Only needed to run on Microsoft Foundry / Azure. The local setup does not need these.
 openai==3.65.0
 azure-identity==1.27.1
-# tracing to Application Insights (both are pre-release packages)
+# tracing to Application Insights (these are pre-release packages)
 azure-monitor-opentelemetry-exporter==1.0.0b60
 opentelemetry-instrumentation-openai-v2==2.4b0
+opentelemetry-util-genai==1.0b0
 # Foundry Agent Service (scripts/foundry_agents.py)
 azure-ai-projects==2.11.0
 jsonref==1.1.0
