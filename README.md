@@ -168,7 +168,7 @@ python -m scripts.foundry_agents ask-resolution "1005.11(c)(1)" 2026-03-02
 python -m scripts.foundry_agents ask-triage "Someone took 500 dollars from my account and I did not make this transaction."
 ```
 
-`register` creates the Triage and Resolution agents in Foundry Agent Service. The Resolution agent calls the deployed Function as an OpenAPI tool. You sign in with `az login` or run it in Azure Cloud Shell, and your user needs the Azure AI User role on the project. These agents are registered and tested with single calls. The full case still goes through the fixed workflow above, so the checks and the audit trail stay in code.
+`register` creates the Triage and Resolution agents in Foundry Agent Service. The Resolution agent calls the deployed Function as an OpenAPI tool. You sign in with `az login` or run it in Azure Cloud Shell, and your user needs the Azure AI User role on the project. These agents are registered and tested with single calls. The full case still goes through the fixed workflow above, so the checks and the audit trail stay in code. Connect Application Insights to the project before you run the agents, otherwise Foundry will not show their traces.
 
 ### Tracing
 
@@ -188,7 +188,7 @@ union requests, dependencies, traces
 | order by count_ desc
 ```
 
-You should see spans named `complaint`, `guardrail`, `triage`, `resolution` and `record`, plus `chat gpt-5-mini-1` and `embeddings text-embedding-3-small`. Foundry's Monitor page shows the agent runs and token use. In my test the Foundry Traces page stayed empty even though these spans were arriving, so I use Application Insights Logs to look at traces.
+You should see spans named `complaint`, `guardrail`, `triage`, `resolution` and `record`, plus `chat gpt-5-mini-1` and `embeddings text-embedding-3-small`. Foundry's Traces page lists the two agent runs (`complaint-triage` and `complaint-resolution`) with duration, tokens and cost. Opening one shows the agent call, the model call and the deadline tool call. Foundry only records agent runs after the project is connected to Application Insights (Manage, Project details, Connections), so connect it first, then run the agents. The demo's pipeline spans are in the Application Insights Logs.
 
 If the demo prints `GenAI spans skipped`, the tracing helper package is the wrong version. `requirements-azure.txt` pins `opentelemetry-util-genai==1.0b0` to avoid that.
 
@@ -262,7 +262,6 @@ The deadline assumptions are written in the docstring of `src/core/deadline.py`.
 ## Known limits
 
 - Search, approval and audit are stand-ins for Azure AI Search, a Logic App and Azure SQL. The two Foundry agents are registered and tested one call at a time, but the full case runs through the fixed workflow in code, not through the agents.
-- Foundry's Traces page stayed empty in my test. Application Insights Logs and Foundry Monitor do show the runs.
 - Triage is weak. Issue accuracy is 10/30 and product accuracy is 25/30 on the held-back cases. 28 of the 30 came out High. That is safe, but it sends most of the work to a person.
 - The Foundry judge is a different deployment from the model that writes the answers. It is still an LLM judge on only 10 questions, so treat the scores as a signal, not a measurement.
 - The guardrail is a set of patterns and the product check is a word list. Both miss paraphrases and other languages.
