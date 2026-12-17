@@ -1,7 +1,12 @@
 """One place that talks to the model. Agents never import a vendor SDK.
 
-AnthropicClient is a substitute for a Foundry deployment (quota was declined).
+AzureOpenAIClient talks to a model deployed in Microsoft Foundry (Azure OpenAI v1 API).
+OllamaClient is the local stand-in used while Foundry quota was blocked.
+AnthropicClient is another substitute, kept for completeness.
 FakeClient is for tests; its outputs are never evaluation results.
+
+Pick the provider in the config file. MODEL_CONFIG=config/model.azure.json (environment
+variable) switches every script to Foundry without any code change.
 """
 from __future__ import annotations
 
@@ -31,7 +36,12 @@ def call_with_retry(client, system, user, tool_name, schema, tries: int = 2) -> 
 
 
 def load_model_config() -> dict:
-    return json.loads((ROOT / "config" / "model.json").read_text(encoding="utf-8"))
+    """config/model.json, or the file named by the MODEL_CONFIG environment variable."""
+    chosen = os.environ.get("MODEL_CONFIG")
+    path = Path(chosen) if chosen else ROOT / "config" / "model.json"
+    if chosen and not path.is_absolute():
+        path = Path.cwd() / path
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 def load_prompt(name: str) -> str:
@@ -127,6 +137,78 @@ class OllamaClient:
                           "output_tokens": body.get("eval_count", 0)}}
 
 
+class AzureOpenAIClient:
+    """A model deployed in Microsoft Foundry, called through the OpenAI v1 API.
+
+    Same contract as the other clients: force one function call and return its
+    arguments. config["model"] is the DEPLOYMENT NAME. Reasoning models reject
+    "temperature": set it to null for them and raise max_tokens, because their hidden
+    reasoning counts against max_completion_tokens.
+    """
+
+    def __init__(self, config: dict):
+        from src.core import azure_client
+        self.config = config
+        self.model = config["model"]
+        try:
+            self._client = azure_client.make_openai(config)
+        except azure_client.AzureSetupError as error:
+            raise ModelError(str(error))
+
+    def call_tool(self, system: str, user: str, tool_name: str, schema: dict) -> dict:
+        import openai
+        options = {}
+        if self.config.get("temperature") is not None:   # set to null if a model rejects it
+            options["temperature"] = self.config["temperature"]
+        try:
+            response = self._client.chat.completions.create(
+                model=self.model,
+                max_completion_tokens=self.config["max_tokens"],
+                messages=[{"role": "system", "content": system},
+                          {"role": "user", "content": user}],
+                tools=[{"type": "function", "function": {
+                    "name": tool_name, "description": "Return the result.", "parameters": schema}}],
+                tool_choice={"type": "function", "function": {"name": tool_name}},
+                **options)
+        except openai.BadRequestError as error:
+            if getattr(error, "code", None) == "content_filter":
+                # Foundry's content filter blocked the text. Escalate, do not crash.
+                raise BadModelOutput("Blocked by the Foundry content filter.")
+            raise ModelError(f"Azure OpenAI rejected the request: {str(error)[:300]}. "
+                             'If it mentions temperature, set "temperature": null.')
+        except openai.AuthenticationError:
+            raise ModelError("Azure OpenAI refused the sign-in (401). Check the key, or the "
+                             "role Cognitive Services OpenAI User for Entra sign-in.")
+        except openai.PermissionDeniedError:
+            raise ModelError("Azure OpenAI denied access (403). Check the role and network settings.")
+        except openai.NotFoundError:
+            raise ModelError(f'Deployment "{self.model}" not found (404). Check the deployment '
+                             "name in Foundry and that the endpoint is the same resource.")
+        except openai.RateLimitError:
+            raise ModelError("Azure OpenAI rate limit or quota reached (429). Wait, or raise the "
+                             "deployment's tokens per minute.")
+        except openai.APIConnectionError as error:
+            raise ModelError(f"Cannot reach Azure OpenAI: {error}")
+        except openai.APIStatusError as error:
+            raise ModelError(f"Azure OpenAI returned {error.status_code}: {str(error)[:300]}")
+        choice = response.choices[0]
+        for call in choice.message.tool_calls or []:
+            if call.function.name == tool_name:
+                try:
+                    output = json.loads(call.function.arguments)
+                except ValueError:
+                    raise BadModelOutput("The model did not return valid JSON.")
+                if not isinstance(output, dict):
+                    raise BadModelOutput("The model did not return a JSON object.")
+                usage = response.usage
+                return {"output": output,
+                        "usage": {"input_tokens": getattr(usage, "prompt_tokens", 0) or 0,
+                                  "output_tokens": getattr(usage, "completion_tokens", 0) or 0}}
+        if choice.finish_reason == "length":
+            raise BadModelOutput("The answer was cut off. Raise max_tokens in the config.")
+        raise BadModelOutput("The model did not return the requested function call.")
+
+
 class FakeClient:
     """Returns prepared answers in order. For tests only."""
 
@@ -146,4 +228,6 @@ def make_client(config: dict | None = None):
         return AnthropicClient(config)
     if config["provider"] == "ollama":
         return OllamaClient(config)
+    if config["provider"] == "azure_openai":
+        return AzureOpenAIClient(config)
     raise ModelError(f"Unknown provider: {config['provider']}")

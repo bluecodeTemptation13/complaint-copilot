@@ -1,0 +1,14 @@
+{
+  "version": "1.0.0",
+  "note": "Embeddings from a Foundry deployment. Use with SEARCH_CONFIG=config/search.azure.json. Rebuild once: python -m scripts.build_vectors. Index file is separate, so local vectors are kept. The search mode and the choice of index text were made on the local setup; rerun the retrieval check after switching.",
+  "provider": "azure_openai",
+  "embedding_model": "text-embedding-3-small",
+  "auth": "api_key",
+  "endpoint_env": "AZURE_OPENAI_ENDPOINT",
+  "api_key_env": "AZURE_OPENAI_API_KEY",
+  "document_prefix": "",
+  "query_prefix": "",
+  "rrf_k": 60,
+  "mode": "vector",
+  "index_file": "data/processed/vectors_azure.json"
+}

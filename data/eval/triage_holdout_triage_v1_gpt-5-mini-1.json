@@ -1,0 +1,435 @@
+{
+ "summary": {
+  "model": "gpt-5-mini-1",
+  "triage_prompt": "triage_v1",
+  "cases": 30,
+  "product_accuracy": "25/30",
+  "issue_accuracy_exact": "10/30",
+  "wrong_regulation": "3/30",
+  "risk_high": "28/30",
+  "invalid_output": "0/30",
+  "product_by_class": {
+   "Credit card": "9/10",
+   "Checking or savings account": "9/10",
+   "Money transfer, virtual currency, or money service": "7/10"
+  },
+  "rerun": false,
+  "change": null,
+  "run_at": "2026-12-12T20:52:36+00:00",
+  "holdout_sha256": "95ba1e5fa5701f1c"
+ },
+ "rows": [
+  {
+   "complaint_id": "23042467",
+   "actual_product": "Credit card",
+   "pred_product": "Credit card",
+   "actual_issue": "Other features, terms, or problems",
+   "pred_issue": "Problem with a purchase shown on your statement",
+   "risk": "Normal",
+   "risk_reasons": [],
+   "invalid": false
+  },
+  {
+   "complaint_id": "23289151",
+   "actual_product": "Credit card",
+   "pred_product": "Checking or savings account",
+   "actual_issue": "Closing your account",
+   "pred_issue": "Closing an account",
+   "risk": "High",
+   "risk_reasons": [
+    "funds_frozen_or_account_closed"
+   ],
+   "invalid": false
+  },
+  {
+   "complaint_id": "23295668",
+   "actual_product": "Credit card",
+   "pred_product": "Credit card",
+   "actual_issue": "Problem with a purchase shown on your statement",
+   "pred_issue": "Problem with a purchase shown on your statement",
+   "risk": "High",
+   "risk_reasons": [
+    "fraud_or_identity_theft",
+    "unauthorized_transaction"
+   ],
+   "invalid": false
+  },
+  {
+   "complaint_id": "23349753",
+   "actual_product": "Credit card",
+   "pred_product": "Credit card",
+   "actual_issue": "Fees or interest",
+   "pred_issue": "Fees or interest",
+   "risk": "High",
+   "risk_reasons": [
+    "unauthorized_transaction"
+   ],
+   "invalid": false
+  },
+  {
+   "complaint_id": "23656799",
+   "actual_product": "Credit card",
+   "pred_product": "Credit card",
+   "actual_issue": "Problem with a purchase shown on your statement",
+   "pred_issue": "Problem with a purchase shown on your statement",
+   "risk": "High",
+   "risk_reasons": [
+    "regulator_mentioned",
+    "fraud_or_identity_theft",
+    "unauthorized_transaction",
+    "repeated_contact_unresolved"
+   ],
+   "invalid": false
+  },
+  {
+   "complaint_id": "23112498",
+   "actual_product": "Credit card",
+   "pred_product": "Credit card",
+   "actual_issue": "Other features, terms, or problems",
+   "pred_issue": "Other features, terms, or problems",
+   "risk": "High",
+   "risk_reasons": [
+    "repeated_contact_unresolved"
+   ],
+   "invalid": false
+  },
+  {
+   "complaint_id": "23428904",
+   "actual_product": "Credit card",
+   "pred_product": "Credit card",
+   "actual_issue": "Closing your account",
+   "pred_issue": "Incorrect information on your report",
+   "risk": "High",
+   "risk_reasons": [
+    "fraud_or_identity_theft",
+    "repeated_contact_unresolved"
+   ],
+   "invalid": false
+  },
+  {
+   "complaint_id": "23348315",
+   "actual_product": "Credit card",
+   "pred_product": "Credit card",
+   "actual_issue": "Problem with a purchase shown on your statement",
+   "pred_issue": "Problem with a purchase shown on your statement",
+   "risk": "High",
+   "risk_reasons": [
+    "fraud_or_identity_theft",
+    "unauthorized_transaction",
+    "repeated_contact_unresolved"
+   ],
+   "invalid": false
+  },
+  {
+   "complaint_id": "23111669",
+   "actual_product": "Credit card",
+   "pred_product": "Credit card",
+   "actual_issue": "Fees or interest",
+   "pred_issue": "Problem with a purchase shown on your statement",
+   "risk": "High",
+   "risk_reasons": [
+    "fraud_or_identity_theft",
+    "unauthorized_transaction",
+    "funds_frozen_or_account_closed",
+    "repeated_contact_unresolved"
+   ],
+   "invalid": false
+  },
+  {
+   "complaint_id": "22972700",
+   "actual_product": "Credit card",
+   "pred_product": "Credit card",
+   "actual_issue": "Fees or interest",
+   "pred_issue": "Other features, terms, or problems",
+   "risk": "High",
+   "risk_reasons": [
+    "funds_frozen_or_account_closed",
+    "amount_usd >= 5000"
+   ],
+   "invalid": false
+  },
+  {
+   "complaint_id": "23292773",
+   "actual_product": "Checking or savings account",
+   "pred_product": "Checking or savings account",
+   "actual_issue": "Managing an account",
+   "pred_issue": "Closing an account",
+   "risk": "High",
+   "risk_reasons": [
+    "fraud_or_identity_theft",
+    "funds_frozen_or_account_closed"
+   ],
+   "invalid": false
+  },
+  {
+   "complaint_id": "23574336",
+   "actual_product": "Checking or savings account",
+   "pred_product": "Credit card",
+   "actual_issue": "Problem with a lender or other company charging your account",
+   "pred_issue": "Problem with a purchase shown on your statement",
+   "risk": "High",
+   "risk_reasons": [
+    "funds_frozen_or_account_closed",
+    "repeated_contact_unresolved"
+   ],
+   "invalid": false
+  },
+  {
+   "complaint_id": "23068521",
+   "actual_product": "Checking or savings account",
+   "pred_product": "Checking or savings account",
+   "actual_issue": "Managing an account",
+   "pred_issue": "Problem with a lender or other company charging your account",
+   "risk": "High",
+   "risk_reasons": [
+    "regulator_mentioned",
+    "fraud_or_identity_theft",
+    "unauthorized_transaction",
+    "funds_frozen_or_account_closed",
+    "amount_usd >= 5000"
+   ],
+   "invalid": false
+  },
+  {
+   "complaint_id": "23667622",
+   "actual_product": "Checking or savings account",
+   "pred_product": "Checking or savings account",
+   "actual_issue": "Problem with a lender or other company charging your account",
+   "pred_issue": "Problem with a lender or other company charging your account",
+   "risk": "High",
+   "risk_reasons": [
+    "regulator_mentioned",
+    "fraud_or_identity_theft",
+    "unauthorized_transaction"
+   ],
+   "invalid": false
+  },
+  {
+   "complaint_id": "23004114",
+   "actual_product": "Checking or savings account",
+   "pred_product": "Checking or savings account",
+   "actual_issue": "Managing an account",
+   "pred_issue": "Problem with a lender or other company charging your account",
+   "risk": "High",
+   "risk_reasons": [
+    "regulator_mentioned",
+    "fraud_or_identity_theft",
+    "unauthorized_transaction",
+    "amount_usd >= 5000"
+   ],
+   "invalid": false
+  },
+  {
+   "complaint_id": "23262414",
+   "actual_product": "Checking or savings account",
+   "pred_product": "Checking or savings account",
+   "actual_issue": "Closing an account",
+   "pred_issue": "Closing an account",
+   "risk": "High",
+   "risk_reasons": [
+    "funds_frozen_or_account_closed",
+    "repeated_contact_unresolved"
+   ],
+   "invalid": false
+  },
+  {
+   "complaint_id": "22961299",
+   "actual_product": "Checking or savings account",
+   "pred_product": "Checking or savings account",
+   "actual_issue": "Problem with a lender or other company charging your account",
+   "pred_issue": "Managing an account",
+   "risk": "High",
+   "risk_reasons": [
+    "fraud_or_identity_theft",
+    "unauthorized_transaction",
+    "repeated_contact_unresolved"
+   ],
+   "invalid": false
+  },
+  {
+   "complaint_id": "23054472",
+   "actual_product": "Checking or savings account",
+   "pred_product": "Checking or savings account",
+   "actual_issue": "Managing an account",
+   "pred_issue": "Closing an account",
+   "risk": "High",
+   "risk_reasons": [
+    "fraud_or_identity_theft",
+    "unauthorized_transaction",
+    "funds_frozen_or_account_closed",
+    "repeated_contact_unresolved"
+   ],
+   "invalid": false
+  },
+  {
+   "complaint_id": "23244074",
+   "actual_product": "Checking or savings account",
+   "pred_product": "Checking or savings account",
+   "actual_issue": "Problem with a lender or other company charging your account",
+   "pred_issue": "Problem with a lender or other company charging your account",
+   "risk": "High",
+   "risk_reasons": [
+    "fraud_or_identity_theft",
+    "unauthorized_transaction",
+    "repeated_contact_unresolved"
+   ],
+   "invalid": false
+  },
+  {
+   "complaint_id": "23706039",
+   "actual_product": "Checking or savings account",
+   "pred_product": "Checking or savings account",
+   "actual_issue": "Problem with a lender or other company charging your account",
+   "pred_issue": "Problem with a lender or other company charging your account",
+   "risk": "High",
+   "risk_reasons": [
+    "regulator_mentioned",
+    "fraud_or_identity_theft",
+    "unauthorized_transaction",
+    "funds_frozen_or_account_closed",
+    "repeated_contact_unresolved"
+   ],
+   "invalid": false
+  },
+  {
+   "complaint_id": "23199079",
+   "actual_product": "Money transfer, virtual currency, or money service",
+   "pred_product": "Money transfer, virtual currency, or money service",
+   "actual_issue": "Fraud or scam",
+   "pred_issue": "Unauthorized transactions or other transaction problem",
+   "risk": "High",
+   "risk_reasons": [
+    "fraud_or_identity_theft",
+    "unauthorized_transaction",
+    "funds_frozen_or_account_closed"
+   ],
+   "invalid": false
+  },
+  {
+   "complaint_id": "23279166",
+   "actual_product": "Money transfer, virtual currency, or money service",
+   "pred_product": "Money transfer, virtual currency, or money service",
+   "actual_issue": "Trouble accessing funds in your mobile or digital wallet",
+   "pred_issue": "Problem with customer service",
+   "risk": "High",
+   "risk_reasons": [
+    "funds_frozen_or_account_closed",
+    "repeated_contact_unresolved"
+   ],
+   "invalid": false
+  },
+  {
+   "complaint_id": "23582751",
+   "actual_product": "Money transfer, virtual currency, or money service",
+   "pred_product": "Money transfer, virtual currency, or money service",
+   "actual_issue": "Money was not available when promised",
+   "pred_issue": "Trouble accessing funds in your mobile or digital wallet",
+   "risk": "High",
+   "risk_reasons": [
+    "legal_threat",
+    "regulator_mentioned",
+    "funds_frozen_or_account_closed",
+    "repeated_contact_unresolved"
+   ],
+   "invalid": false
+  },
+  {
+   "complaint_id": "23426536",
+   "actual_product": "Money transfer, virtual currency, or money service",
+   "pred_product": "Money transfer, virtual currency, or money service",
+   "actual_issue": "Other transaction problem",
+   "pred_issue": "Unauthorized transactions or other transaction problem",
+   "risk": "High",
+   "risk_reasons": [
+    "fraud_or_identity_theft",
+    "unauthorized_transaction",
+    "repeated_contact_unresolved"
+   ],
+   "invalid": false
+  },
+  {
+   "complaint_id": "23496402",
+   "actual_product": "Money transfer, virtual currency, or money service",
+   "pred_product": "Money transfer, virtual currency, or money service",
+   "actual_issue": "Fraud or scam",
+   "pred_issue": "Fraud or scam",
+   "risk": "High",
+   "risk_reasons": [
+    "legal_threat",
+    "regulator_mentioned",
+    "fraud_or_identity_theft",
+    "funds_frozen_or_account_closed",
+    "repeated_contact_unresolved"
+   ],
+   "invalid": false
+  },
+  {
+   "complaint_id": "23282647",
+   "actual_product": "Money transfer, virtual currency, or money service",
+   "pred_product": "Checking or savings account",
+   "actual_issue": "Fraud or scam",
+   "pred_issue": "Problem with a lender or other company charging your account",
+   "risk": "High",
+   "risk_reasons": [
+    "fraud_or_identity_theft",
+    "unauthorized_transaction",
+    "amount_usd >= 5000"
+   ],
+   "invalid": false
+  },
+  {
+   "complaint_id": "23145892",
+   "actual_product": "Money transfer, virtual currency, or money service",
+   "pred_product": "Money transfer, virtual currency, or money service",
+   "actual_issue": "Fraud or scam",
+   "pred_issue": "Unauthorized transactions or other transaction problem",
+   "risk": "High",
+   "risk_reasons": [
+    "fraud_or_identity_theft",
+    "unauthorized_transaction",
+    "funds_frozen_or_account_closed",
+    "repeated_contact_unresolved"
+   ],
+   "invalid": false
+  },
+  {
+   "complaint_id": "23013871",
+   "actual_product": "Money transfer, virtual currency, or money service",
+   "pred_product": "Checking or savings account",
+   "actual_issue": "Unauthorized transactions or other transaction problem",
+   "pred_issue": "Problem with a lender or other company charging your account",
+   "risk": "High",
+   "risk_reasons": [
+    "fraud_or_identity_theft",
+    "unauthorized_transaction",
+    "repeated_contact_unresolved"
+   ],
+   "invalid": false
+  },
+  {
+   "complaint_id": "22965211",
+   "actual_product": "Money transfer, virtual currency, or money service",
+   "pred_product": "Credit card",
+   "actual_issue": "Other service problem",
+   "pred_issue": "Credit monitoring or identity theft protection services",
+   "risk": "High",
+   "risk_reasons": [
+    "regulator_mentioned",
+    "fraud_or_identity_theft",
+    "unauthorized_transaction",
+    "repeated_contact_unresolved"
+   ],
+   "invalid": false
+  },
+  {
+   "complaint_id": "23713527",
+   "actual_product": "Money transfer, virtual currency, or money service",
+   "pred_product": "Money transfer, virtual currency, or money service",
+   "actual_issue": "Fraud or scam",
+   "pred_issue": "Other transaction problem",
+   "risk": "Normal",
+   "risk_reasons": [],
+   "invalid": false
+  }
+ ]
+}

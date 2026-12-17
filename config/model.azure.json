@@ -1,0 +1,16 @@
+{
+  "version": "1.0.0",
+  "note": "Chat model deployed in Microsoft Foundry (Azure OpenAI v1 API). 'model' is your DEPLOYMENT NAME. Use it with: MODEL_CONFIG=config/model.azure.json. Set AZURE_OPENAI_ENDPOINT and AZURE_OPENAI_API_KEY in your shell or .env (never commit them), or set auth to entra and run az login. For a reasoning model (gpt-5 family) set temperature to null and raise max_tokens.",
+  "provider": "azure_openai",
+  "model": "gpt-5-mini-1",
+  "auth": "api_key",
+  "endpoint_env": "AZURE_OPENAI_ENDPOINT",
+  "api_key_env": "AZURE_OPENAI_API_KEY",
+  "max_tokens": 4000,
+  "temperature": null,
+  "prompt_versions": {
+    "triage": "triage_v1",
+    "resolution": "resolution_v4"
+  },
+  "reply_mode": "template"
+}

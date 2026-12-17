@@ -21,7 +21,7 @@ from src.core.store import load_chunks, load_vectors
 from src.core.vectors import VectorError, load_settings, run_search
 from src.flow import approval, audit
 from src.flow.pipeline import case_from_row, process
-from src.flow.tracing import setup
+from src.flow.tracing import flush, setup
 
 QUESTION = "How long does the bank have to investigate an account error?"
 NORMAL_TEXTS = [   # specific billing errors with no fraud, legal, regulator, frozen-funds or repeated-contact words
@@ -159,3 +159,4 @@ for r in audit.history(db):
     print(f"{r['at']}  {r['complaint_id']}  {r['event']:<18} rule={r['rule']}  due={r['due_date']}  "
           f"model={r['model']}  decision={r['decision']}  approver={r['approver']}  trace={r['trace_id']}")
 print("\nTraces: data/traces/trace.jsonl")
+flush()

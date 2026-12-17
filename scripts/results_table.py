@@ -46,13 +46,14 @@ for f in sorted(glob.glob("data/eval/triage_holdout_*.json")):
                  f"{s['issue_accuracy_exact']}, wrong regulation {s['wrong_regulation']}, High {s['risk_high']} "
                  f"| invalid output {s['invalid_output']} |")
 
-# 4. rule questions
-f = Path("data/eval/rules_results.json")
-if f.exists():
-    s = json.loads(f.read_text(encoding="utf-8"))["summary"]
+# 4. rule questions (one file per model)
+for f in sorted(glob.glob("data/eval/rules_results*.json")):
+    s = json.loads(Path(f).read_text(encoding="utf-8"))["summary"]
+    note = ("judge is the same model that wrote the answers, so scores are lenient"
+            if s["model"] == s["judge"] else "judge is a different model from the one that wrote the answers")
     lines.append(f"| Rule questions, 10 ({s['model']}, judge {s['judge']}) | retrieval top 3 {s['retrieval_top3']}, "
                  f"answered {s['answered']}, citations valid {s['citations_valid']}, "
                  f"groundedness {s['groundedness_mean_of_5']}/5, relevance {s['relevance_mean_of_5']}/5 "
-                 f"| judge is the same local model, so scores are lenient; scored {s['scored']} |")
+                 f"| {note}; scored {s['scored']} |")
 Path("data/eval/RESULTS.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 print("\n".join(lines))

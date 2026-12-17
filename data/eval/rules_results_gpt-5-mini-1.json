@@ -1,0 +1,215 @@
+{
+ "summary": {
+  "model": "gpt-5-mini-1",
+  "judge": "gpt-5-4-mini-judge",
+  "search_mode": "vector",
+  "prompt_version": "rules_qa_v1",
+  "retrieval_top3": "8/10",
+  "answered": "8/10",
+  "citations_valid": "10/10",
+  "groundedness_mean_of_5": 4.6,
+  "relevance_mean_of_5": 3.9,
+  "scored": "10/10"
+ },
+ "rows": [
+  {
+   "id": "q01",
+   "question": "How many days does a consumer have to tell the bank about an unauthorized electronic transfer?",
+   "retrieved": [
+    "1005.11(c)(2)(i)",
+    "1005.11(c)(1)",
+    "1005.11(c)(3)(i)"
+   ],
+   "expected": [
+    "1005.11(b)(1)(i)"
+   ],
+   "retrieval_hit": false,
+   "decision": "Needs specialist review",
+   "citations_valid": true,
+   "answer": "Not answerable from the provided evidence. The paragraphs describe the bank’s response timelines—provisionally crediting within 10 business days of receiving notice and a 20-business-day period in certain new-account cases—but they do not state how many days a consumer has to notify the bank of an unauthorized transfer.",
+   "groundedness": 3.0,
+   "relevance": 3.0,
+   "problems": [
+    "model says the evidence does not answer the question"
+   ]
+  },
+  {
+   "id": "q02",
+   "question": "Does asking for my account balance count as an error?",
+   "retrieved": [
+    "1005.11(a)(2)(i)",
+    "1005.11(b)(1)(iii)",
+    "1005.11(a)(1)(iv)"
+   ],
+   "expected": [
+    "1005.11(a)(2)(i)"
+   ],
+   "retrieval_hit": true,
+   "decision": "Answered",
+   "citations_valid": true,
+   "answer": "A routine inquiry about your account balance is listed as a routine inquiry (not labeled an error) in 1005.11(a)(2)(i). Errors include things like computational or bookkeeping mistakes by the institution (1005.11(a)(1)(iv)). If you believe an error occurred, say why and include type/date/amount as possible (1005.11(b)(1)(iii)).",
+   "groundedness": 5.0,
+   "relevance": 4.0,
+   "problems": []
+  },
+  {
+   "id": "q03",
+   "question": "How does the investigation time change if the account was opened less than 30 days ago?",
+   "retrieved": [
+    "1005.11(c)(3)(ii)(C)",
+    "1005.11(c)(3)(i)",
+    "1005.11(c)(3)(ii)(B)"
+   ],
+   "expected": [
+    "1005.11(c)(3)(i)",
+    "1005.11(c)(3)(ii)(C)",
+    "1005.11(c)(3)(ii)"
+   ],
+   "retrieval_hit": true,
+   "decision": "Answered",
+   "citations_valid": true,
+   "answer": "If the account was opened less than 30 days ago, the institution has 20 business days (rather than 10) to investigate an error that involves an electronic fund transfer to or from the account. This applies when the error occurred within 30 days after the first deposit, including errors from point-of-sale debit card transactions.",
+   "groundedness": 4.0,
+   "relevance": 4.0,
+   "problems": []
+  },
+  {
+   "id": "q04",
+   "question": "When must the bank give provisional credit while it investigates?",
+   "retrieved": [
+    "1005.11(c)(2)(ii)",
+    "1005.11(c)(2)(iv)",
+    "1005.11(d)(2)(i)"
+   ],
+   "expected": [
+    "1005.11(c)(2)(i)"
+   ],
+   "retrieval_hit": false,
+   "decision": "Needs specialist review",
+   "citations_valid": true,
+   "answer": "The provided paragraphs do not state when provisional credit must be given. They say the bank must inform the consumer within two business days after provisional crediting and give full use of the funds during the investigation (1005.11(c)(2)(ii)), and they state timing for reporting results and notifying of debiting (1005.11(c)(2)(iv); 1005.11(d)(2)(i)), but they do not specify when provisional credit must be issued.",
+   "groundedness": 4.0,
+   "relevance": 3.0,
+   "problems": [
+    "model says the evidence does not answer the question"
+   ]
+  },
+  {
+   "id": "q05",
+   "question": "What must the bank tell the consumer when it finds no error?",
+   "retrieved": [
+    "1005.11(d)",
+    "1005.11(d)(1)",
+    "1005.11(b)"
+   ],
+   "expected": [
+    "1005.11(d)(1)",
+    "1005.11(d)"
+   ],
+   "retrieval_hit": true,
+   "decision": "Answered",
+   "citations_valid": true,
+   "answer": "If the bank determines no error, it must send a written explanation of its findings and note the consumer’s right to request the documents the bank relied on. If the consumer requests those documents, the bank must promptly provide copies. It must also follow the other required procedures described in the rule.",
+   "groundedness": 5.0,
+   "relevance": 4.0,
+   "problems": []
+  },
+  {
+   "id": "q06",
+   "question": "Can the bank require me to confirm an oral error notice in writing?",
+   "retrieved": [
+    "1005.11(b)(2)",
+    "1005.11(b)(1)",
+    "1005.11(c)(2)(i)(A)"
+   ],
+   "expected": [
+    "1005.11(b)(2)"
+   ],
+   "retrieval_hit": true,
+   "decision": "Answered",
+   "citations_valid": true,
+   "answer": "Yes. A bank may require you to give written confirmation within 10 business days of an oral error notice. If the bank requires it, it must tell you about the requirement and give the address where the confirmation must be sent when you make the oral notification.",
+   "groundedness": 5.0,
+   "relevance": 4.0,
+   "problems": []
+  },
+  {
+   "id": "q07",
+   "question": "How long does the card issuer have to acknowledge a billing error notice?",
+   "retrieved": [
+    "1026.13(b)(1)",
+    "1026.13(c)(1)",
+    "1026.13(c)(2)"
+   ],
+   "expected": [
+    "1026.13(c)(1)"
+   ],
+   "retrieval_hit": true,
+   "decision": "Answered",
+   "citations_valid": true,
+   "answer": "The creditor must mail or deliver written acknowledgment within 30 days of receiving a billing error notice.",
+   "groundedness": 5.0,
+   "relevance": 4.0,
+   "problems": []
+  },
+  {
+   "id": "q08",
+   "question": "Can the card company report me as delinquent while I dispute a charge?",
+   "retrieved": [
+    "1026.13(d)(2)",
+    "1026.13(g)(4)(i)",
+    "1026.13(g)(4)"
+   ],
+   "expected": [
+    "1026.13(d)(2)",
+    "1026.13(g)(4)"
+   ],
+   "retrieval_hit": true,
+   "decision": "Answered",
+   "citations_valid": true,
+   "answer": "Generally no. The creditor may not report you as delinquent because you didn’t pay a disputed charge or related charges (1026.13(d)(2)). If you timely give written notice that the amount remains disputed, the creditor may not report delinquency and must promptly report the amount or account is in dispute (1026.13(g)(4) and 1026.13(g)(4)(i)).",
+   "groundedness": 5.0,
+   "relevance": 4.0,
+   "problems": []
+  },
+  {
+   "id": "q09",
+   "question": "Do I have to pay the disputed amount while the dispute is open?",
+   "retrieved": [
+    "1026.13(d)(1)",
+    "1026.13(d)(4)",
+    "1026.13(g)(4)(i)"
+   ],
+   "expected": [
+    "1026.13(d)(1)"
+   ],
+   "retrieval_hit": true,
+   "decision": "Answered",
+   "citations_valid": true,
+   "answer": "No. You do not have to pay any portion you believe is related to the dispute while it is open; the creditor may not try to collect it, including related finance or charges. Creditors may still collect undisputed portions, deduct the disputed amount from your credit limit, or show it on statements (but must say payment isn’t required). For autopay, issuer must not deduct disputed amounts if notice arrives up to 3 business days before payment.",
+   "groundedness": 5.0,
+   "relevance": 5.0,
+   "problems": []
+  },
+  {
+   "id": "q10",
+   "question": "What counts as a billing error on a credit card statement?",
+   "retrieved": [
+    "1026.13(a)(4)",
+    "1026.13(a)(5)",
+    "1026.13(a)(1)"
+   ],
+   "expected": [
+    "1026.13(a)",
+    "1026.13(a)(1)"
+   ],
+   "retrieval_hit": true,
+   "decision": "Answered",
+   "citations_valid": true,
+   "answer": "Billing errors include a periodic statement that (1) shows the creditor failed to properly credit a payment or other credit, (2) shows a computational or similar accounting error made by the creditor, and (3) reflects an extension of credit not made to the consumer or to someone authorized to use the account.",
+   "groundedness": 5.0,
+   "relevance": 4.0,
+   "problems": []
+  }
+ ]
+}

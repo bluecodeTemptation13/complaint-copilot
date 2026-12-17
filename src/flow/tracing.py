@@ -1,17 +1,23 @@
-"""Tracing with OpenTelemetry. Spans go to a local JSON-lines file.
+"""Tracing with OpenTelemetry. Spans always go to a local JSON-lines file.
 
-Azure Application Insights or the Foundry tracing view would take the same spans
-through an exporter; that is the only part that changes.
+If APPLICATIONINSIGHTS_CONNECTION_STRING is set, the same spans also go to Azure
+Application Insights (the store behind Foundry tracing). Needs requirements-azure.txt.
+If COPILOT_TRACE_GENAI=1, every model call also gets a gen_ai span (model name, tokens),
+which is what the Foundry Traces view reads. Prompt text is not captured unless you set
+OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT=true yourself.
 """
 from __future__ import annotations
 
 import json
+import os
+import sys
 from contextlib import contextmanager
 from pathlib import Path
 
 from opentelemetry import trace
 from opentelemetry.sdk.trace import TracerProvider
-from opentelemetry.sdk.trace.export import SimpleSpanProcessor, SpanExporter, SpanExportResult
+from opentelemetry.sdk.trace.export import (BatchSpanProcessor, SimpleSpanProcessor,
+                                            SpanExporter, SpanExportResult)
 
 TRACE_FILE = Path("data/traces/trace.jsonl")
 _ready = False
@@ -43,8 +49,30 @@ def setup(path: Path = TRACE_FILE) -> None:
         return
     provider = TracerProvider()
     provider.add_span_processor(SimpleSpanProcessor(JsonLinesExporter(path)))
+    connection = os.environ.get("APPLICATIONINSIGHTS_CONNECTION_STRING")
+    if connection:
+        try:
+            from azure.monitor.opentelemetry.exporter import AzureMonitorTraceExporter
+            provider.add_span_processor(
+                BatchSpanProcessor(AzureMonitorTraceExporter(connection_string=connection)))
+        except ImportError:
+            print("Application Insights export skipped: pip install -r requirements-azure.txt",
+                  file=sys.stderr)
     trace.set_tracer_provider(provider)
+    if os.environ.get("COPILOT_TRACE_GENAI") == "1":
+        try:
+            from opentelemetry.instrumentation.openai_v2 import OpenAIInstrumentor
+            OpenAIInstrumentor().instrument()
+        except ImportError:
+            print("GenAI spans skipped: pip install -r requirements-azure.txt", file=sys.stderr)
     _ready = True
+
+
+def flush() -> None:
+    """Send any waiting spans now (the batch exporter otherwise sends them in the background)."""
+    provider = trace.get_tracer_provider()
+    if hasattr(provider, "force_flush"):
+        provider.force_flush()
 
 
 @contextmanager

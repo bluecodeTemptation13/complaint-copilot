@@ -14,7 +14,7 @@ from pathlib import Path
 
 from src.core.search import search as keyword_search
 
-CONFIG = Path(__file__).resolve().parents[2] / "config" / "search.json"
+from src.core.store import search_config_path
 
 
 class VectorError(RuntimeError):
@@ -22,14 +22,42 @@ class VectorError(RuntimeError):
 
 
 def load_settings() -> dict:
-    return json.loads(CONFIG.read_text(encoding="utf-8"))
+    return json.loads(search_config_path().read_text(encoding="utf-8"))
 
 
 def text_hash(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
+def embed_azure(texts: list[str], settings: dict, client=None) -> list[list[float]]:
+    """Embeddings from a deployment in Microsoft Foundry (Azure OpenAI v1 API)."""
+    import openai
+    from src.core import azure_client
+    try:
+        client = client or azure_client.make_openai(settings)
+    except azure_client.AzureSetupError as error:
+        raise VectorError(str(error))
+    vectors = []
+    try:
+        for start in range(0, len(texts), 64):                  # small batches
+            batch = texts[start:start + 64]
+            response = client.embeddings.create(model=settings["embedding_model"], input=batch)
+            vectors += [d.embedding for d in sorted(response.data, key=lambda d: d.index)]
+    except openai.NotFoundError:
+        raise VectorError(f'Embedding deployment "{settings["embedding_model"]}" not found (404). '
+                          "Check the deployment name in Foundry.")
+    except openai.RateLimitError:
+        raise VectorError("Azure OpenAI rate limit or quota reached (429) for the embedding deployment.")
+    except openai.APIError as error:
+        raise VectorError(f"Azure OpenAI embeddings failed: {str(error)[:300]}")
+    if len(vectors) != len(texts):
+        raise VectorError("Azure OpenAI returned the wrong number of vectors")
+    return vectors
+
+
 def embed(texts: list[str], settings: dict) -> list[list[float]]:
+    if settings.get("provider") == "azure_openai":
+        return embed_azure(texts, settings)
     # truncate=False: fail loudly rather than silently cut a paragraph
     payload = {"model": settings["embedding_model"], "input": texts, "truncate": False}
     request = urllib.request.Request(

@@ -1,0 +1,8 @@
+{
+  "note": "Judge for the Azure AI Evaluation SDK, a Foundry deployment. Use with JUDGE_CONFIG=config/judge.azure.json. Prefer a different (stronger) deployment than the one that writes the answers; if it is the same model, say the scores are lenient. If the judge is a reasoning model, the evaluation script passes is_reasoning_model=True (set reasoning_model to false for a non-reasoning judge).",
+  "provider": "azure_openai",
+  "azure_deployment": "gpt-5-4-mini-judge",
+  "endpoint_env": "AZURE_OPENAI_ENDPOINT",
+  "api_key_env": "AZURE_OPENAI_API_KEY",
+  "reasoning_model": true
+}

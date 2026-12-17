@@ -7,7 +7,7 @@ from src.core.vectors import VectorError, load_settings, run_search
 
 
 def make_search(chunks: list[dict], top: int = 5):
-    """Return search(query, regulation). Uses vector search; if Ollama or the index is
+    """Return search(query, regulation). Uses vector search; if the embedding service or the index is
     not available it falls back to keyword search and says so in `search.last_mode`."""
     settings = load_settings()
     mode = settings.get("mode", "keyword")
