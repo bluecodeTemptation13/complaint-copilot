@@ -18,7 +18,7 @@ The model, the embeddings, the evaluation judge, the deadline Function and the t
 | Agents | Two agents registered in Foundry Agent Service: `complaint-triage` and `complaint-resolution`. The full case still runs through the fixed workflow in code | Foundry Agent Service |
 | Deadline tool | Live as an Azure Function (`azure_function/`). The Resolution agent calls it as an OpenAPI tool. The same code also runs in-process and as a local HTTP service | Azure Function |
 | Tracing | Live: spans go to Application Insights and to `data/traces/trace.jsonl`. Foundry Monitor shows agent runs and token use | Foundry tracing or App Insights |
-| Search | Stand-in: vector search in code over 83 paragraph chunks, using Azure embeddings | Azure AI Search |
+| Search | Live on Azure AI Search (Free tier): 83 paragraphs and their embeddings in one index, vector query (`config/search.azure_ai.json`). The in-code vector search is kept as the default and as the fallback | Same |
 | Approval | Stand-in: a signed single-use link that expires after 24 hours | Logic App or Power Automate with Teams or email |
 | Audit | Stand-in: a SQLite table where UPDATE and DELETE are blocked by triggers | Azure SQL |
 
@@ -37,7 +37,7 @@ pip install -r requirements-azure.txt
 pip install -r requirements-eval.txt      # only for the evaluation scripts
 
 # 2. Check that everything is fine
-python -m pytest -q                        # expect 124 passed, no model needed
+python -m pytest -q                        # expect 135 passed, no model needed
 
 # 3. Point the app at your Foundry resource.
 #    Put these in a .env file. Git ignores it, so never commit it.
@@ -51,6 +51,15 @@ python -m pytest -q                        # expect 124 passed, no model needed
 # 4. Build the search index once, with Azure embeddings
 SEARCH_CONFIG=config/search.azure.json python -m scripts.build_vectors
 ```
+
+To use Azure AI Search instead of the in-code search, create a search service (the Free tier is enough) and put its URL and admin key in `.env` as `AZURE_SEARCH_ENDPOINT` and `AZURE_SEARCH_API_KEY`. Then:
+
+```bash
+export SEARCH_CONFIG=config/search.azure_ai.json
+python -m scripts.build_azure_search      # creates the index and uploads the 83 paragraphs
+```
+
+The question is embedded with the same Foundry deployment and sent to the index as a vector query. Set `"mode": "azure_hybrid"` in that config to add keyword search. If the service cannot be reached, search falls back to keyword mode and `eval_rules` says so.
 
 Any command below that calls a model needs these three variables. Export them once in each new terminal:
 
@@ -215,7 +224,7 @@ These runs are on Foundry (`gpt-5-mini`, judge `gpt-5-4-mini-judge`, embeddings 
 | Rule questions (10), retrieval top 3 | 8/10 | 9/10 |
 | Rule questions, answered | 8/10 | 8/10 |
 | Rule questions, citations valid | 10/10 | 9/10 |
-| Rule questions, groundedness and relevance (out of 5) | 4.6 and 3.9, judged by a different model | 4.0 and 4.4, judged by the same model that wrote the answers (lenient) |
+| Rule questions, groundedness and relevance (out of 5) | 4.7 and 3.9, judged by a different model | 4.0 and 4.4, judged by the same model that wrote the answers (lenient) |
 | Triage, 30 held back: product | 25/30 | 19/30 first run, 24/30 after the product check |
 | Triage: issue (exact) | 10/30 | 9/30, then 11/30 |
 | Triage: wrong regulation | 3/30 | 10/30, then 5/30 |
@@ -256,12 +265,12 @@ The deadline assumptions are written in the docstring of `src/core/deadline.py`.
 | `config/` | Model, prompts, risk rules, cue words, templates, test sets |
 | `openapi/` | OpenAPI contract for the deadline tool |
 | `scripts/` | Everything you run, as listed above |
-| `tests/` | 124 tests, no model needed (a fake model stands in) |
+| `tests/` | 135 tests, no model needed (a fake model stands in) |
 | `data/` | Processed samples, regulation XML, eval results. Raw data, the database, keys and traces are ignored by Git |
 
 ## Known limits
 
-- Search, approval and audit are stand-ins for Azure AI Search, a Logic App and Azure SQL. The two Foundry agents are registered and tested one call at a time, but the full case runs through the fixed workflow in code, not through the agents.
+- Approval and audit are stand-ins for a Logic App and Azure SQL. Search runs on Azure AI Search (Free tier, one index of 83 paragraphs). The two Foundry agents are registered and tested one call at a time, but the full case runs through the fixed workflow in code, not through the agents.
 - Triage is weak. Issue accuracy is 10/30 and product accuracy is 25/30 on the held-back cases. 28 of the 30 came out High. That is safe, but it sends most of the work to a person.
 - The Foundry judge is a different deployment from the model that writes the answers. It is still an LLM judge on only 10 questions, so treat the scores as a signal, not a measurement.
 - The guardrail is a set of patterns and the product check is a word list. Both miss paraphrases and other languages.
