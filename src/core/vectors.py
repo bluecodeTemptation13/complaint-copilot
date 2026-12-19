@@ -1,7 +1,8 @@
-"""Local meaning-based (vector) search and hybrid search.
+"""Meaning-based (vector) search and hybrid search, plus the single entry point `run_search`.
 
-Embeddings come from a model running locally in Ollama. A labelled stand-in
-for Azure AI Search hybrid; results will not be identical to Azure.
+Modes "vector" and "hybrid" run in code over a local index file; embeddings come from Foundry or
+from a local Ollama model. Modes "azure_vector" and "azure_hybrid" send the query to Azure AI
+Search instead (see src/core/azure_search.py).
 """
 from __future__ import annotations
 
@@ -133,6 +134,10 @@ def run_search(mode, chunks, query, settings, regulation=None, top=3,
     everything = len(chunks)
     if mode == "keyword":
         return keyword_search(chunks, query, regulation, top)
+    if mode in ("azure_vector", "azure_hybrid"):
+        from src.core.azure_search import azure_search   # service-side search, no local index
+        return azure_search(chunks, query, settings, regulation, top,
+                            hybrid=(mode == "azure_hybrid"), embedder=embedder)
     by_vector = vector_search(chunks, index, query, settings, regulation, everything, embedder)
     if mode == "vector":
         return by_vector[:top]

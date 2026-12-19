@@ -1,0 +1,17 @@
+{
+  "version": "1.0.0",
+  "note": "Search in Azure AI Search, embeddings from a Foundry deployment. Use with SEARCH_CONFIG=config/search.azure_ai.json. Build the index once: python -m scripts.build_azure_search. Needs AZURE_SEARCH_ENDPOINT and AZURE_SEARCH_API_KEY. mode azure_vector is a pure vector query; azure_hybrid adds keyword search and lets the service fuse the two.",
+  "provider": "azure_openai",
+  "embedding_model": "text-embedding-3-small",
+  "auth": "api_key",
+  "endpoint_env": "AZURE_OPENAI_ENDPOINT",
+  "api_key_env": "AZURE_OPENAI_API_KEY",
+  "search_endpoint_env": "AZURE_SEARCH_ENDPOINT",
+  "search_api_key_env": "AZURE_SEARCH_API_KEY",
+  "search_index": "reg-paragraphs",
+  "document_prefix": "",
+  "query_prefix": "",
+  "rrf_k": 60,
+  "mode": "azure_vector",
+  "index_file": "data/processed/vectors_azure.json"
+}

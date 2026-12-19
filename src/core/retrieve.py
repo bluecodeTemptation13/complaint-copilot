@@ -12,7 +12,7 @@ def make_search(chunks: list[dict], top: int = 5):
     settings = load_settings()
     mode = settings.get("mode", "keyword")
     try:
-        index = load_vectors() if mode != "keyword" else None
+        index = load_vectors() if mode not in ("keyword", "azure_vector", "azure_hybrid") else None
     except SystemExit:
         mode, index = "keyword", None
 

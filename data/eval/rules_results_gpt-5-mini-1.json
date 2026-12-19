@@ -2,12 +2,12 @@
  "summary": {
   "model": "gpt-5-mini-1",
   "judge": "gpt-5-4-mini-judge",
-  "search_mode": "vector",
+  "search_mode": "azure_vector",
   "prompt_version": "rules_qa_v1",
   "retrieval_top3": "8/10",
   "answered": "8/10",
   "citations_valid": "10/10",
-  "groundedness_mean_of_5": 4.6,
+  "groundedness_mean_of_5": 4.7,
   "relevance_mean_of_5": 3.9,
   "scored": "10/10"
  },
@@ -26,8 +26,8 @@
    "retrieval_hit": false,
    "decision": "Needs specialist review",
    "citations_valid": true,
-   "answer": "Not answerable from the provided evidence. The paragraphs describe the bank’s response timelines—provisionally crediting within 10 business days of receiving notice and a 20-business-day period in certain new-account cases—but they do not state how many days a consumer has to notify the bank of an unauthorized transfer.",
-   "groundedness": 3.0,
+   "answer": "The provided paragraphs do not state how many days a consumer has to notify the bank. They describe the bank’s investigation timeline (10 business days, or 20 business days for accounts within 30 days of first deposit) after the bank receives notice, but not the consumer’s deadline to report an unauthorized transfer.",
+   "groundedness": 4.0,
    "relevance": 3.0,
    "problems": [
     "model says the evidence does not answer the question"
@@ -47,7 +47,7 @@
    "retrieval_hit": true,
    "decision": "Answered",
    "citations_valid": true,
-   "answer": "A routine inquiry about your account balance is listed as a routine inquiry (not labeled an error) in 1005.11(a)(2)(i). Errors include things like computational or bookkeeping mistakes by the institution (1005.11(a)(1)(iv)). If you believe an error occurred, say why and include type/date/amount as possible (1005.11(b)(1)(iii)).",
+   "answer": "Asking for your account balance is described as a routine inquiry (1005.11(a)(2)(i)). It is not listed as an example of an “error” like a computational or bookkeeping mistake (1005.11(a)(1)(iv)). If you claim an error, you should say why and, when possible, give the type, date, and amount (1005.11(b)(1)(iii)).",
    "groundedness": 5.0,
    "relevance": 4.0,
    "problems": []
@@ -68,7 +68,7 @@
    "retrieval_hit": true,
    "decision": "Answered",
    "citations_valid": true,
-   "answer": "If the account was opened less than 30 days ago, the institution has 20 business days (rather than 10) to investigate an error that involves an electronic fund transfer to or from the account. This applies when the error occurred within 30 days after the first deposit, including errors from point-of-sale debit card transactions.",
+   "answer": "If the account was opened less than 30 days ago, an error notice involving an electronic fund transfer to or from the account is investigated in 20 business days instead of 10 business days.",
    "groundedness": 4.0,
    "relevance": 4.0,
    "problems": []
@@ -87,7 +87,7 @@
    "retrieval_hit": false,
    "decision": "Needs specialist review",
    "citations_valid": true,
-   "answer": "The provided paragraphs do not state when provisional credit must be given. They say the bank must inform the consumer within two business days after provisional crediting and give full use of the funds during the investigation (1005.11(c)(2)(ii)), and they state timing for reporting results and notifying of debiting (1005.11(c)(2)(iv); 1005.11(d)(2)(i)), but they do not specify when provisional credit must be issued.",
+   "answer": "Answerable: false. The cited paragraphs do not say when the bank must give provisional credit. They only require that, after provisional crediting, the bank inform the consumer within two business days of the amount and date and allow use of funds during the investigation (1005.11(c)(2)(ii)), and report results within three business days after completing the investigation (1005.11(c)(2)(iv)).",
    "groundedness": 4.0,
    "relevance": 3.0,
    "problems": [
@@ -109,7 +109,7 @@
    "retrieval_hit": true,
    "decision": "Answered",
    "citations_valid": true,
-   "answer": "If the bank determines no error, it must send a written explanation of its findings and note the consumer’s right to request the documents the bank relied on. If the consumer requests those documents, the bank must promptly provide copies. It must also follow the other required procedures described in the rule.",
+   "answer": "The bank must give the consumer a written explanation of its findings and inform the consumer of the right to request the documents the bank relied on; upon request, the bank must promptly provide copies of those documents.",
    "groundedness": 5.0,
    "relevance": 4.0,
    "problems": []
@@ -128,7 +128,7 @@
    "retrieval_hit": true,
    "decision": "Answered",
    "citations_valid": true,
-   "answer": "Yes. A bank may require you to give written confirmation within 10 business days of an oral error notice. If the bank requires it, it must tell you about the requirement and give the address where the confirmation must be sent when you make the oral notification.",
+   "answer": "Yes. A bank may require you to confirm an oral error notice in writing within 10 business days, and if it does it must tell you about that requirement and provide the address when you give the oral notice. This requirement applies to oral or written notices of error.",
    "groundedness": 5.0,
    "relevance": 4.0,
    "problems": []
@@ -147,7 +147,7 @@
    "retrieval_hit": true,
    "decision": "Answered",
    "citations_valid": true,
-   "answer": "The creditor must mail or deliver written acknowledgment within 30 days of receiving a billing error notice.",
+   "answer": "The creditor must mail or deliver a written acknowledgment within 30 days of receiving a billing error notice.",
    "groundedness": 5.0,
    "relevance": 4.0,
    "problems": []
@@ -167,7 +167,7 @@
    "retrieval_hit": true,
    "decision": "Answered",
    "citations_valid": true,
-   "answer": "Generally no. The creditor may not report you as delinquent because you didn’t pay a disputed charge or related charges (1026.13(d)(2)). If you timely give written notice that the amount remains disputed, the creditor may not report delinquency and must promptly report the amount or account is in dispute (1026.13(g)(4) and 1026.13(g)(4)(i)).",
+   "answer": "No. The creditor may not report you as delinquent for failing to pay a disputed amount. If you provide timely further written notice, the creditor may not report the account as delinquent and must promptly report that the amount or account is in dispute.",
    "groundedness": 5.0,
    "relevance": 4.0,
    "problems": []
@@ -186,7 +186,7 @@
    "retrieval_hit": true,
    "decision": "Answered",
    "citations_valid": true,
-   "answer": "No. You do not have to pay any portion you believe is related to the dispute while it is open; the creditor may not try to collect it, including related finance or charges. Creditors may still collect undisputed portions, deduct the disputed amount from your credit limit, or show it on statements (but must say payment isn’t required). For autopay, issuer must not deduct disputed amounts if notice arrives up to 3 business days before payment.",
+   "answer": "No. You need not pay any portion you believe is related to the dispute, and the creditor may not try to collect it. If you use automatic payments, the issuer must not deduct disputed amounts if it gets your billing error notice up to 3 business days before the scheduled payment. Creditors may still collect undisputed amounts and may show disputed amounts on statements or reflect them against your credit limit, but must indicate payment is not required while they comply.",
    "groundedness": 5.0,
    "relevance": 5.0,
    "problems": []
@@ -206,7 +206,7 @@
    "retrieval_hit": true,
    "decision": "Answered",
    "citations_valid": true,
-   "answer": "Billing errors include a periodic statement that (1) shows the creditor failed to properly credit a payment or other credit, (2) shows a computational or similar accounting error made by the creditor, and (3) reflects an extension of credit not made to the consumer or to someone authorized to use the account.",
+   "answer": "Billing errors include: a periodic statement showing the creditor failed to properly credit a payment or other credit to the account; a statement reflecting a computational or similar accounting error made by the creditor; and a statement showing an extension of credit that was not made to the consumer or to someone with authority to use the account.",
    "groundedness": 5.0,
    "relevance": 4.0,
    "problems": []
